@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.1](https://github.com/rtCamp/onedesign/compare/v2.0.0...v2.0.1) (2026-12-01)
+
+
+### Changed
+
+* **deps-dev:** bump the composer-dev-minor-patch group with 2 updates ([#224](https://github.com/rtCamp/onedesign/issues/224)) ([54b6833](https://github.com/rtCamp/onedesign/commit/54b6833e66c053bd5016996cbea5bb8575cc97be))
+* **deps-dev:** bump the npm-dev-minor-patch group with 12 updates ([#226](https://github.com/rtCamp/onedesign/issues/226)) ([ee8d003](https://github.com/rtCamp/onedesign/commit/ee8d00325fe99b02fbe9c84a9e52145cc047e3bc))
+* **deps:** bump @wordpress/block-library ([#227](https://github.com/rtCamp/onedesign/issues/227)) ([6e19147](https://github.com/rtCamp/onedesign/commit/6e19147f1888d0b74e24c2610b602bb5f8ef8875))
+* **deps:** bump amannn/action-semantic-pull-request ([#225](https://github.com/rtCamp/onedesign/issues/225)) ([e1a5e7c](https://github.com/rtCamp/onedesign/commit/e1a5e7c435b86460b80675e177ef3e4a9061ac37))
+
 ## [2.0.0](https://github.com/rtCamp/onedesign/compare/v1.1.3...v2.0.0) (2026-11-23)
 
 ### ⚠ BREAKING CHANGES
