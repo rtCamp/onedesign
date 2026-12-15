@@ -3,7 +3,7 @@
 # OneDesign [![Project Status: Moved to https://github.com/rtCamp/onepress – The project has been moved to the OnePress monorepo](https://www.repostatus.org/badges/latest/moved.svg)](https://www.repostatus.org/#moved)
 
 > [!IMPORTANT]
-> Development has moved to the [OnePress monorepo](https://github.com/rtCamp/onepress). OneSearch now lives in [`plugins/onedesign`](https://github.com/rtCamp/onepress/tree/main/plugins/onedesign)
+> Development has moved to the [OnePress monorepo](https://github.com/rtCamp/onepress). OneDesign now lives in [`plugins/onedesign`](https://github.com/rtCamp/onepress/tree/main/plugins/onedesign)
 
 > **OneDesign** is a [OnePress](https://rtcamp.com/onepress/) ecosystem plugin that syncs **block patterns and templates** across WordPress sites. You build them on one governing site and apply them to your brand sites from there.
 
