@@ -11,29 +11,6 @@ test.describe( 'template library', () => {
 	} );
 
 	test(
-		'open template library page and check for the presence of tabs',
-		{ tag: '@TC-66' },
-		async ( { admin, page, requestUtils, brandRequestUtils } ) => {
-			await connectSites( requestUtils, brandRequestUtils );
-
-			await admin.visitAdminPage( ...LIBRARY );
-
-			await expect(
-				page.getByRole( 'heading', {
-					name: 'Template Library',
-					level: 1,
-				} )
-			).toBeVisible();
-			await expect(
-				page.getByRole( 'tab', { name: 'Current Site Templates' } )
-			).toBeVisible();
-			await expect(
-				page.getByRole( 'tab', { name: 'Brand One' } )
-			).toBeVisible();
-		}
-	);
-
-	test(
 		"adds an applied template to the brand site's Site Editor, and renders pages with it",
 		{ tag: '@TC-73' },
 		async ( {

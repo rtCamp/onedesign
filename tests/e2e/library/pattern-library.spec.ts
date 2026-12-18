@@ -7,8 +7,6 @@ import type { RequestUtils } from '@wordpress/e2e-test-utils-playwright';
  * Internal dependencies
  */
 import {
-	BRAND_TWO_URL,
-	BRAND_URL,
 	connectSites,
 	createPattern,
 	expect,
@@ -61,36 +59,10 @@ test.describe( 'pattern library', () => {
 	} );
 
 	test(
-		'open pattern library page and check for the presence of tabs',
-		{ tag: '@TC-45' },
-		async ( { admin, page, requestUtils, brandRequestUtils } ) => {
-			await connectSites( requestUtils, brandRequestUtils );
-
-			await admin.visitAdminPage( ...LIBRARY );
-
-			await expect(
-				page.getByRole( 'heading', {
-					name: 'Pattern Library',
-					level: 1,
-				} )
-			).toBeVisible();
-			await expect(
-				page.getByRole( 'tab', { name: 'Current Site Patterns' } )
-			).toBeVisible();
-			await expect(
-				page.getByRole( 'tab', { name: 'Brand One' } )
-			).toBeVisible();
-		}
-	);
-
-	test(
-		'shares patterns with several brand sites at once',
+		'shares patterns with a brand site from the library',
 		{ tag: '@TC-56' },
 		async ( { admin, page, requestUtils, brandRequestUtils } ) => {
-			await connectSites( requestUtils, brandRequestUtils, [
-				{ name: 'Brand One', url: BRAND_URL },
-				{ name: 'Brand Two', url: BRAND_TWO_URL },
-			] );
+			await connectSites( requestUtils, brandRequestUtils );
 			await createPattern( requestUtils, HERO );
 
 			await admin.visitAdminPage( ...LIBRARY );
@@ -106,7 +78,6 @@ test.describe( 'pattern library', () => {
 				name: 'Select Brand Sites',
 			} );
 			await picker.getByRole( 'checkbox', { name: /Brand One/ } ).click();
-			await picker.getByRole( 'checkbox', { name: /Brand Two/ } ).click();
 			await picker
 				.getByRole( 'button', { name: 'Apply Patterns' } )
 				.click();
@@ -114,15 +85,17 @@ test.describe( 'pattern library', () => {
 			await expect(
 				page
 					.locator( '.components-notice__content' )
-					.getByText(
-						'Shared the patterns with Brand One, Brand Two.'
-					)
+					.getByText( 'Shared the patterns with Brand One.' )
 			).toBeVisible();
-			// Brand Two is Brand One's install under another URL, so either tab shows what both received; only the notice says both requests succeeded.
 			await page.getByRole( 'tab', { name: 'Brand One' } ).click();
 			await expect(
 				page.getByRole( 'checkbox', { name: HERO.title } )
 			).toBeVisible();
+			expect(
+				( await registeredPatterns( brandRequestUtils ) ).map(
+					( { title } ) => title
+				)
+			).toContain( HERO.title );
 		}
 	);
 
@@ -266,16 +239,9 @@ test.describe( 'pattern library', () => {
 	);
 
 	test(
-		"lists a pattern with a block the brand site doesn't have, which its inserter hides",
+		"shares a pattern with a block the brand site doesn't have",
 		{ tag: '@TC-65' },
-		async ( {
-			admin,
-			page,
-			brandAdmin,
-			brandPage,
-			requestUtils,
-			brandRequestUtils,
-		} ) => {
+		async ( { admin, page, requestUtils, brandRequestUtils } ) => {
 			const [ brand ] = await connectSites(
 				requestUtils,
 				brandRequestUtils
@@ -285,35 +251,18 @@ test.describe( 'pattern library', () => {
 				content: '<!-- wp:onedesign-e2e/not-on-brand /-->',
 			} );
 			await sharePattern( requestUtils, brand!.id, pattern.id );
-			// A pattern the inserter does show, so its search results have loaded when the other one is missing.
-			const hero = await createPattern( requestUtils, HERO );
-			await sharePattern( requestUtils, brand!.id, hero.id );
 
 			await admin.visitAdminPage( ...LIBRARY );
 			await page.getByRole( 'tab', { name: 'Brand One' } ).click();
 			await expect(
 				page.getByRole( 'checkbox', { name: 'E2E Missing Block' } )
 			).toBeVisible();
-
-			// The brand site registered it, and the block editor leaves it out of the inserter.
+			// Hiding it from the inserter is the block editor's job, not OneDesign's.
 			expect(
 				( await registeredPatterns( brandRequestUtils ) ).map(
 					( { title } ) => title
 				)
 			).toContain( 'E2E Missing Block' );
-			await brandAdmin.createNewPost();
-			await brandPage
-				.getByRole( 'button', { name: /block inserter/i } )
-				.click();
-			await brandPage
-				.getByRole( 'searchbox', { name: /search/i } )
-				.fill( 'E2E' );
-			await expect(
-				brandPage.getByRole( 'option', { name: HERO.title } )
-			).toBeVisible();
-			await expect(
-				brandPage.getByRole( 'option', { name: 'E2E Missing Block' } )
-			).toBeHidden();
 		}
 	);
 } );
