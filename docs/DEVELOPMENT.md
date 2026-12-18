@@ -145,6 +145,8 @@ Code contributions, bug reports, and feature requests are welcome! The following
 │   │       └── localhost-helper.php # Plugin used to allow docker containers to connect to each other.
 │   │   # Playwright end-to-end tests.
 │   ├── e2e/
+│   │   ├── _support/           # Shared Playwright fixtures and utilities.
+│   │   └── playwright.config.ts
 │   │   # Vitest unit tests.
 │   ├── js/
 │   │   └── tsconfig.json     # Test TypeScript config.
@@ -178,13 +180,13 @@ Code contributions, bug reports, and feature requests are welcome! The following
 ├── .wp-env.json                  # wp-env configuration (governing site).
 ├── .wp-env.child.json            # wp-env configuration (brand site).
 ├── .wp-env.test.json             # wp-env configuration (test site).
+├── .wp-env.test-child.json       # wp-env configuration (test brand site).
 ├── blueprint.json                # WordPress Playground blueprint configuration.
 ├── babel.config.js               # Babel configuration.
 ├── composer.json                 # PHP dependencies.
 ├── eslint.config.mjs             # ESLint configuration.
 ├── LICENSE.md                    # License file.
 ├── package.json                  # Node.js dependencies.
-├── playwright.config.ts          # Playwright configuration.
 ├── phpstan.neon.dist             # PHPStan configuration.
 ├── phpunit.xml.dist              # PHPUnit configuration.
 ├── release-please-config.json    # Release Please configuration.
@@ -474,6 +476,8 @@ End-to-end tests using Playwright can be run with the following command:
 ```bash
 npm run test:e2e
 ```
+
+The command starts the test governing site on port 8889 and test brand site on port 8891.
 
 To run Playwright tests with UI mode enabled (which opens the browser and shows the test execution), use:
 

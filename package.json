@@ -34,7 +34,7 @@
 		"plugin-zip": "wp-scripts plugin-zip",
 		"prepare": "lefthook install",
 		"start:js": "wp-scripts start --experimental-modules --blocks-manifest",
-		"test:e2e": "wp-scripts test-playwright",
+		"test:e2e": "wp-scripts test-playwright --config tests/e2e/playwright.config.ts --wp-env-config=.wp-env.test.json",
 		"test:js": "wp-scripts test-unit-js",
 		"test:js:watch": "wp-scripts test-unit-js --watch",
 		"test:js:coverage": "wp-scripts test-unit-js --coverage",
@@ -42,7 +42,8 @@
 		"wp-env": "wp-env",
 		"wp-env:cli": "wp-env run cli --env-cwd=wp-content/plugins/$(basename \"$(pwd)\")/",
 		"wp-env:child": "wp-env --config=.wp-env.child.json",
-		"wp-env:test": "wp-env --config=.wp-env.test.json"
+		"wp-env:test": "wp-env --config=.wp-env.test.json",
+		"wp-env:test-child": "wp-env --config=.wp-env.test-child.json"
 	},
 	"dependencies": {
 		"@wordpress/api-fetch": "~7.33.1",
