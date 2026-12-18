@@ -81,12 +81,16 @@ const openPicker = async ( title = 'Hero' ) => {
 	fireEvent.click( screen.getByRole( 'button', { name: 'Apply to Sites' } ) );
 };
 
-const removeFromBrandOne = async () => {
+const openRemoveDialog = async () => {
 	fireEvent.click( await screen.findByRole( 'tab', { name: 'Brand One' } ) );
 	fireEvent.click( await screen.findByRole( 'checkbox', { name: 'Hero' } ) );
 	fireEvent.click(
 		screen.getByRole( 'button', { name: 'Remove Patterns' } )
 	);
+};
+
+const removeFromBrandOne = async () => {
+	await openRemoveDialog();
 	fireEvent.click(
 		within(
 			screen.getByRole( 'dialog', { name: 'Remove Patterns' } )
@@ -324,6 +328,21 @@ describe( 'pattern library', () => {
 						( options as { method?: string } ).method === 'DELETE'
 				)
 		).toEqual( [] );
+	} );
+
+	it( 'explains the effect of removing patterns from a brand site', async () => {
+		patternRoutes();
+
+		render( <PatternLibrary /> );
+		await openRemoveDialog();
+
+		expect(
+			within(
+				screen.getByRole( 'dialog', { name: 'Remove Patterns' } )
+			).getByText(
+				"Editors on the brand site won't be able to insert these patterns any more, so check it doesn't need them first."
+			)
+		).toBeInTheDocument();
 	} );
 
 	it( "can't apply patterns before every brand site's patterns load", async () => {

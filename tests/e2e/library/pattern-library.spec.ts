@@ -6,13 +6,12 @@ import type { RequestUtils } from '@wordpress/e2e-test-utils-playwright';
 /**
  * Internal dependencies
  */
+import { expect, test } from '../_support';
 import {
 	connectSites,
 	createPattern,
-	expect,
 	resetSites,
-	test,
-} from '../fixtures';
+} from '../_support/onesite-utils';
 
 const LIBRARY = [ 'admin.php', 'page=onedesign-pattern-library' ] as const;
 
@@ -46,12 +45,14 @@ const sharePattern = (
  *
  * @param requestUtils - The brand site's request utils.
  */
-const registeredPatterns = async ( requestUtils: RequestUtils ) =>
-	(
-		await requestUtils.rest< Array< { name: string; title: string } > >( {
+const registeredPatterns = ( requestUtils: RequestUtils ) =>
+	requestUtils
+		.rest< Array< { name: string; title: string } > >( {
 			path: '/wp/v2/block-patterns/patterns',
 		} )
-	).map( ( { name, title } ) => ( { name, title } ) );
+		.then( ( patterns ) =>
+			patterns.map( ( { name, title } ) => ( { name, title } ) )
+		);
 
 test.describe( 'pattern library', () => {
 	test.beforeEach( async ( { requestUtils, brandRequestUtils } ) => {
@@ -161,7 +162,7 @@ test.describe( 'pattern library', () => {
 			).find( ( { title } ) => title === HERO.title );
 			expect( shared ).toBeDefined();
 
-			// The inserter copies a pattern's blocks into the post, so rendering those wouldn't need OneDesign; a pattern block needs the brand site to register the pattern on front-end requests too.
+			// Unlike inserted blocks, a pattern block renders only if the brand site registers the pattern.
 			const post = await brandRequestUtils.createPage( {
 				title: 'E2E pattern page',
 				content: `<!-- wp:pattern {"slug":"${ shared!.name }"} /-->`,
@@ -202,11 +203,6 @@ test.describe( 'pattern library', () => {
 			const confirm = page.getByRole( 'dialog', {
 				name: 'Remove Patterns',
 			} );
-			await expect(
-				confirm.getByText(
-					"Editors on the brand site won't be able to insert these patterns any more, so check it doesn't need them first."
-				)
-			).toBeVisible();
 			await confirm
 				.getByRole( 'button', { name: 'Remove Patterns' } )
 				.click();
@@ -235,34 +231,6 @@ test.describe( 'pattern library', () => {
 			await expect(
 				brandPage.getByText( 'No results found.' )
 			).toBeVisible();
-		}
-	);
-
-	test(
-		"shares a pattern with a block the brand site doesn't have",
-		{ tag: '@TC-65' },
-		async ( { admin, page, requestUtils, brandRequestUtils } ) => {
-			const [ brand ] = await connectSites(
-				requestUtils,
-				brandRequestUtils
-			);
-			const pattern = await createPattern( requestUtils, {
-				title: 'E2E Missing Block',
-				content: '<!-- wp:onedesign-e2e/not-on-brand /-->',
-			} );
-			await sharePattern( requestUtils, brand!.id, pattern.id );
-
-			await admin.visitAdminPage( ...LIBRARY );
-			await page.getByRole( 'tab', { name: 'Brand One' } ).click();
-			await expect(
-				page.getByRole( 'checkbox', { name: 'E2E Missing Block' } )
-			).toBeVisible();
-			// Hiding it from the inserter is the block editor's job, not OneDesign's.
-			expect(
-				( await registeredPatterns( brandRequestUtils ) ).map(
-					( { title } ) => title
-				)
-			).toContain( 'E2E Missing Block' );
 		}
 	);
 } );

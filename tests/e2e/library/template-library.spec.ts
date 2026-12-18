@@ -1,7 +1,8 @@
 /**
  * Internal dependencies
  */
-import { connectSites, expect, resetSites, test } from '../fixtures';
+import { expect, test } from '../_support';
+import { connectSites, resetSites } from '../_support/onesite-utils';
 
 const LIBRARY = [ 'admin.php', 'page=onedesign-template-library' ] as const;
 
@@ -55,7 +56,6 @@ test.describe( 'template library', () => {
 				brandPage.getByText( 'E2E Landing', { exact: true } ).first()
 			).toBeVisible();
 
-			// The brand site's copy has a slug of its own, naming both sites.
 			const copy = (
 				await brandRequestUtils.rest<
 					Array< { slug: string; title: { rendered: string } } >

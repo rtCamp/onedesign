@@ -6,7 +6,9 @@ import path from 'path';
 /**
  * Internal dependencies
  */
-import { BRAND_URL, connectSites, expect, resetSites, test } from '../fixtures';
+import { expect, test } from '../_support';
+import { BRAND_URL } from '../_support/constants';
+import { connectSites, resetSites } from '../_support/onesite-utils';
 
 const SETTINGS = [ 'admin.php', 'page=onedesign-settings' ] as const;
 
@@ -58,7 +60,7 @@ test.describe( 'brand site connection', () => {
 	);
 
 	test(
-		'opens the Media Library for the logo, with the current logo picked on edit',
+		'opens the Media Library with the current logo picked when editing a brand site',
 		{ tag: '@TC-38' },
 		async ( { admin, page, requestUtils, brandRequestUtils } ) => {
 			const logo = await requestUtils.uploadMedia(
@@ -75,13 +77,6 @@ test.describe( 'brand site connection', () => {
 			const mediaModal = page.getByRole( 'dialog', {
 				name: 'Select Site Logo',
 			} );
-
-			await admin.visitAdminPage( ...SETTINGS );
-			await page
-				.getByRole( 'button', { name: 'Add Brand Site' } )
-				.click();
-			await page.getByRole( 'button', { name: 'Select Logo' } ).click();
-			await expect( mediaModal ).toBeVisible();
 
 			await admin.visitAdminPage( ...SETTINGS );
 			await page

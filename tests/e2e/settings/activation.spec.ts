@@ -5,9 +5,9 @@ import { existsSync, readFileSync } from 'fs';
 import path from 'path';
 
 /**
- * WordPress dependencies
+ * Internal dependencies
  */
-import { expect, test } from '@wordpress/e2e-test-utils-playwright';
+import { expect, test } from '../_support';
 
 // `.wp-env.test.json` logs PHP errors here, through the plugin's mapped directory.
 const DEBUG_LOG = path.join( process.cwd(), 'tests/_output/debug-test.log' );
