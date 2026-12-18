@@ -6,12 +6,13 @@ import type { RequestUtils } from '@wordpress/e2e-test-utils-playwright';
 /**
  * Internal dependencies
  */
-import { expect, test } from '../_support';
 import {
 	connectSites,
 	createPattern,
+	expect,
 	resetSites,
-} from '../_support/onesite-utils';
+	test,
+} from '../_support';
 
 const LIBRARY = [ 'admin.php', 'page=onedesign-pattern-library' ] as const;
 

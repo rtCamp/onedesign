@@ -1,8 +1,7 @@
 /**
  * Internal dependencies
  */
-import { expect, test } from '../_support';
-import { connectSites, resetSites } from '../_support/onesite-utils';
+import { connectSites, expect, resetSites, test } from '../_support';
 
 const LIBRARY = [ 'admin.php', 'page=onedesign-template-library' ] as const;
 

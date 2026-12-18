@@ -6,9 +6,7 @@ import path from 'path';
 /**
  * Internal dependencies
  */
-import { expect, test } from '../_support';
-import { BRAND_URL } from '../_support/constants';
-import { connectSites, resetSites } from '../_support/onesite-utils';
+import { BRAND_URL, connectSites, expect, resetSites, test } from '../_support';
 
 const SETTINGS = [ 'admin.php', 'page=onedesign-settings' ] as const;
 

@@ -100,7 +100,7 @@ export async function createPattern(
 	let categoryId: number | undefined;
 	if ( pattern.category ) {
 		const categories = await requestUtils.rest< Array< { id: number } > >( {
-			path: '/wp/v2/wp_pattern_categories',
+			path: '/wp/v2/wp_pattern_category',
 			params: {
 				slug: pattern.category.toLowerCase().replaceAll( ' ', '-' ),
 			},
@@ -109,7 +109,7 @@ export async function createPattern(
 			categories[ 0 ] ??
 			( await requestUtils.rest< { id: number } >( {
 				method: 'POST',
-				path: '/wp/v2/wp_pattern_categories',
+				path: '/wp/v2/wp_pattern_category',
 				data: { name: pattern.category },
 			} ) );
 		categoryId = category.id;
